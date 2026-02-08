@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Rutina de Gimnasio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Seguimiento diario</p>
+          <h1>Mi rutina de gimnasio</h1>
+          <p class="subtitle">
+            Registra tus ejercicios, repeticiones y peso para ver el progreso día a día.
+          </p>
+        </div>
+        <div class="stats">
+          <div>
+            <span class="label">Sesiones guardadas</span>
+            <strong id="total-sessions">0</strong>
+          </div>
+          <div>
+            <span class="label">Última sesión</span>
+            <strong id="last-session">-</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Agregar sesión</h2>
+        <form id="routine-form">
+          <label>
+            Día
+            <input type="date" id="day" required />
+          </label>
+          <label>
+            Ejercicio
+            <input type="text" id="exercise" placeholder="Ej: Sentadilla" required />
+          </label>
+          <label>
+            Series
+            <input type="number" id="sets" min="1" max="20" value="3" required />
+          </label>
+          <label>
+            Repeticiones
+            <input type="number" id="reps" min="1" max="50" value="10" required />
+          </label>
+          <label>
+            Peso (kg)
+            <input type="number" id="weight" min="0" step="0.5" placeholder="Ej: 40" required />
+          </label>
+          <label>
+            Notas
+            <textarea id="notes" rows="2" placeholder="Opcional: cómo te sentiste"></textarea>
+          </label>
+          <button type="submit">Guardar sesión</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Historial</h2>
+          <div class="filters">
+            <label>
+              Filtrar por día
+              <input type="date" id="filter-day" />
+            </label>
+            <button type="button" id="clear-filter">Limpiar filtro</button>
+          </div>
+        </div>
+        <div id="history" class="history"></div>
+      </section>
+    </main>
+
+    <template id="history-item">
+      <article class="history-item">
+        <div class="history-main">
+          <h3 data-field="exercise"></h3>
+          <p class="history-meta">
+            <span data-field="day"></span> ·
+            <span data-field="sets"></span> series ·
+            <span data-field="reps"></span> reps ·
+            <span data-field="weight"></span> kg
+          </p>
+          <p data-field="notes" class="history-notes"></p>
+        </div>
+        <button class="ghost" data-field="remove" type="button">Eliminar</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
